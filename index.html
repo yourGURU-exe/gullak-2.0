@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1ff">
+  <meta name="description" content="Gullak helps students understand pocket money, spending and savings goals.">
+  <title>gullak — Your money, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Gullak home">
+      <span class="brand-coin">₹</span><span class="brand-word">gullak<small>गुल्लक · STUDENT FINANCE</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview">Overview</a><a class="nav-link" href="#activity">Activity</a><a class="nav-link" href="#goal">Savings goal</a><a class="nav-link" href="#insights">Insights</a>
+    </nav>
+    <div class="header-actions"><button class="ghost-button" id="demoBtn" type="button">Try demo</button><button class="primary-button compact" id="addTopBtn" type="button">＋ Add</button></div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> थोड़ा-थोड़ा जोड़ें <span class="eyebrow-divider">·</span> YOUR MONEY, MADE CLEAR</div>
+        <h1>Good things happen<br>when you <span class="highlight-word">keep track.</span></h1>
+        <p class="hero-lede">A little more mindful today. A stronger savings habit tomorrow. Gullak turns pocket money, stipends and canteen bills into a calm, clear picture you can actually use.</p>
+        <div class="hero-actions"><button class="primary-button hero-cta" id="addHeroBtn">⊕ Add transaction <span>→</span></button><a class="secondary-button hero-cta" href="#goal">♧ See my savings goal</a></div>
+        <div class="trust-points"><span>♧ No sign-up</span><span>▣ Stays on your device</span><span>♡ Free for students</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a savings piggy bank">
+        <div class="sunburst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="float-note"><small>AVAILABLE</small><strong id="heroBalance">₹0</strong><span>↗ Healthy habit</span></div>
+        <div class="piggy-scene">
+          <div class="coin coin-one">₹</div><div class="coin coin-two">₹</div>
+          <div class="piggy"><div class="piggy-ear left"></div><div class="piggy-ear right"></div><div class="piggy-slot"></div><div class="piggy-eye"></div><div class="piggy-snout"></div><div class="piggy-foot one"></div><div class="piggy-foot two"></div><div class="piggy-rupee">₹</div></div>
+          <div class="goal-float"><span>▱</span><div><strong id="heroGoalName">Your next big thing</strong><small id="heroGoalProgress">Start saving today</small><div class="mini-track"><i id="heroGoalBar"></i></div></div><b id="heroGoalPct">0%</b></div>
+        </div>
+        <div class="streak-pill">♨ <span>Small steps add up</span></div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Financial summary">
+      <article class="stat-card balance-card"><div class="stat-top"><span>Current balance</span><span class="stat-icon">₹</span></div><strong class="stat-value" id="balanceValue">₹0</strong><p>● Available to spend or save</p><div class="card-orbit"></div></article>
+      <article class="stat-card income-card"><div class="stat-top"><span>Total received</span><span class="stat-icon">↙</span></div><strong class="stat-value" id="incomeValue">₹0</strong><p>Money coming in</p></article>
+      <article class="stat-card expense-card"><div class="stat-top"><span>Total spent</span><span class="stat-icon">↗</span></div><strong class="stat-value" id="expenseValue">₹0</strong><p>Money going out</p></article>
+      <article class="stat-card saved-card"><div class="stat-top"><span>Saved so far</span><span class="stat-icon">✧</span></div><strong class="stat-value" id="savedValue">₹0</strong><p id="savedFoot">A little at a time</p></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="surface spending-panel">
+        <div class="section-top"><div><div class="section-kicker">YOUR HABITS</div><h2>Where your money goes</h2><p>Spending by category, in one clear view.</p></div><select id="chartPeriod" class="select-control" aria-label="Chart period"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+        <div class="chart-layout"><div class="donut" id="donutChart"><div class="donut-hole"><strong id="chartTotal">₹0</strong><small>total spent</small></div></div><div class="chart-legend" id="chartLegend"><p class="muted-note">Add expenses to see your spending breakdown.</p></div></div>
+      </article>
+      <article class="surface goal-panel" id="goal">
+        <div class="section-top"><div><div class="section-kicker">YOUR NEXT MILESTONE</div><h2>Savings goal</h2><p>Give your money a purpose.</p></div><button class="text-button" id="editGoalBtn">＋ Edit</button></div>
+        <div class="goal-main"><div class="goal-ring" id="goalRing"><div><strong id="goalPercent">0%</strong><small>THERE</small></div></div><div class="goal-copy"><span class="goal-chip">✦ Your next big thing</span><h3 id="goalName">Your next big thing</h3><p id="goalTarget">Set a target to get started</p></div></div>
+        <div class="progress-track"><i id="goalProgress"></i></div><div class="goal-plan" id="goalPlan">Set a goal and date to get a daily savings plan.</div>
+        <div class="goal-meta"><span>◷ Target date</span><strong id="goalDate">Not set</strong></div><div class="goal-meta"><span>⚑ Still to go</span><strong id="goalRemaining">Set your goal</strong></div>
+        <button class="goal-cta" id="goalCta">Set a savings goal <span>→</span></button>
+      </article>
+    </section>
+
+    <section class="insights-section" id="insights"><div class="section-top"><div><div class="section-kicker">A LITTLE MONEY WISDOM</div><h2>Smart insights</h2></div><span class="live-label">● LIVE · BASED ON YOUR ACTIVITY</span></div><div class="insights-grid" id="insightsGrid"></div></section>
+
+    <section class="surface transactions-panel" id="activity">
+      <div class="section-top"><div><div class="section-kicker">YOUR ACTIVITY</div><h2>Recent transactions</h2><p>Every little detail, all in one place.</p></div><button class="secondary-button" id="addTableBtn">＋ Add new</button></div>
+      <div class="filters"><label class="search-field">⌕ <input id="searchInput" type="search" placeholder="Search transactions…"></label><select id="categoryFilter" class="select-control"><option value="all">All categories</option></select><div class="date-range"><input type="date" id="fromDate" aria-label="From date"><span>to</span><input type="date" id="toDate" aria-label="To date"></div><button class="clear-button" id="clearFilters">Clear</button></div>
+      <div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead><tbody id="transactionRows"><tr><td colspan="5" class="empty-row">No transactions yet. Add your first entry.</td></tr></tbody></table></div>
+      <div class="table-foot"><span id="recordCount">0 records</span><span>Stored privately on this device</span></div>
+    </section>
+
+    <section class="how-section"><div class="how-heading"><div class="section-kicker">SMALL STEPS ADD UP</div><h2>Every rupee you track is a rupee<br>you understand.</h2></div><div class="how-grid"><article class="how-card yellow"><span>01</span><div class="how-icon">ϟ</div><h3>Log it in seconds</h3><p>Amount, category, done. No bank links, no forms that feel like homework.</p></article><article class="how-card blue"><span>02</span><div class="how-icon">◎</div><h3>See where it goes</h3><p>Colourful category bars and plain-language insights show your habits, not just numbers.</p></article><article class="how-card lilac"><span>03</span><div class="how-icon">✧</div><h3>Save for something real</h3><p>Set a goal and a date. Gullak turns it into a daily and weekly plan you can follow.</p></article></div></section>
+
+    <section class="closing-cta"><div class="closing-pattern"></div><p>थोड़ा-थोड़ा जोड़ें, सपने पूरे करें</p><h2>Start with one entry. Your<br>future self will thank you.</h2><button class="closing-button" id="addClosingBtn">⊕ Add your first transaction</button></section>
+    <footer class="footer"><div><a class="footer-brand" href="#top"><span class="brand-coin small">₹</span><b>gullak</b></a><p>© 2026 Gullak · गुल्लक · Personal dashboard for students</p><small>Educational student tracker only — not financial advice.</small></div><div class="footer-links"><button data-legal="terms">Terms & Conditions</button><button data-legal="privacy">Privacy Policy</button><button data-legal="storage">Cookie & Local Storage Policy</button><button data-legal="disclaimer">Disclaimer</button><button data-legal="about">About / Contact</button><button id="dataSettingsBtn">Data & Privacy</button></div></footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#overview">▦<small>Overview</small></a><a href="#activity">▤<small>Activity</small></a><button id="mobileAddBtn" aria-label="Add transaction">＋</button><a href="#goal">◎<small>Goal</small></a><button id="mobilePrivacyBtn" class="mobile-nav-link">♧<small>Privacy</small></button></nav>
+
+  <div class="consent-banner" id="consentBanner" role="region" aria-label="Local storage notice"><div><strong>Your data stays on this device.</strong><p>Gullak uses browser Local Storage to save transactions and preferences on this device.</p></div><button class="learn-link" data-legal="storage">Learn more</button><button class="dark-button" id="consentOk">Got it</button></div>
+
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle"><div class="modal-head"><div><div class="section-kicker">MONEY MOVEMENT</div><h2 id="entryModalTitle">Add a transaction</h2><p>Record money coming in or going out.</p></div><button class="close-button" data-close="entryModal" aria-label="Close">×</button></div><form id="entryForm" novalidate><div class="field-label">TRANSACTION TYPE</div><div class="type-switch"><label><input type="radio" name="type" value="income" checked><span>↙ Money in</span></label><label><input type="radio" name="type" value="expense"><span>↗ Money out</span></label></div><div class="form-grid"><label class="field">Amount (₹)<input id="amountInput" type="number" min=".01" max="10000000" step=".01" placeholder="e.g. 250" required></label><label class="field">Category<select id="entryCategory" required></select></label><label class="field">Date<input id="dateInput" type="date" required></label><label class="field">Repeat<input id="repeatInput" type="checkbox"><span class="repeat-help">Repeat this allowance weekly or monthly</span></label><label class="field full-field">Repeat frequency<select id="repeatFrequency"><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><label class="field full-field">Note <small>OPTIONAL</small><input id="noteInput" type="text" maxlength="70" placeholder="What was it for?"></label></div><p class="form-error" id="entryError" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-button" data-close="entryModal">Cancel</button><button type="submit" class="primary-button">Save transaction</button></div></form></section></div>
+
+  <div class="modal-backdrop" id="goalModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle"><div class="modal-head"><div><div class="section-kicker">PLAN SOMETHING GREAT</div><h2 id="goalModalTitle">Set your savings goal</h2><p>Choose a target and a date.</p></div><button class="close-button" data-close="goalModal" aria-label="Close">×</button></div><form id="goalForm" novalidate><label class="field full-field">What are you saving for?<input id="goalNameInput" maxlength="45" placeholder="e.g. New headphones" required></label><div class="form-grid"><label class="field">Target amount (₹)<input id="goalAmountInput" type="number" min="1" max="100000000" required></label><label class="field">Target date<input id="goalDateInput" type="date" required></label></div><p class="form-error" id="goalError" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-button" data-close="goalModal">Cancel</button><button class="primary-button">Save goal</button></div></form></section></div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true"><section class="modal legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle"><div class="modal-head"><div><div class="section-kicker">GULLAK · TRUST CENTRE</div><h2 id="legalTitle">Privacy Policy</h2></div><button class="close-button" data-close="legalModal" aria-label="Close">×</button></div><div id="legalContent" class="legal-content"></div><div class="modal-actions"><button class="primary-button" data-close="legalModal">Got it</button></div></section></div>
+
+  <div class="modal-backdrop" id="dataModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="dataTitle"><div class="modal-head"><div><div class="section-kicker">YOUR DEVICE · YOUR CHOICE</div><h2 id="dataTitle">Data & Privacy</h2><p>Back up your records or clear this browser's Gullak data.</p></div><button class="close-button" data-close="dataModal" aria-label="Close">×</button></div><div class="data-actions"><button class="data-action" id="exportCsvBtn"><b>↓</b><span><strong>Export transactions CSV</strong><small>Open in spreadsheet apps</small></span></button><button class="data-action" id="exportJsonBtn"><b>↓</b><span><strong>Download JSON backup</strong><small>Includes transactions and goal</small></span></button><label class="data-action"><b>↑</b><span><strong>Import JSON backup</strong><small>Restore a Gullak backup</small></span><input id="importJsonInput" type="file" accept="application/json,.json" hidden></label><button class="data-action danger" id="resetDataBtn"><b>×</b><span><strong>Reset all app data</strong><small>Requires two confirmations</small></span></button></div><p class="privacy-note">Gullak stores records in this browser's Local Storage. Export a backup before clearing browser data. MP3 files are selected and played locally; they are never uploaded.</p></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="backgroundAudio" preload="none" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
